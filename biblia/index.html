@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bíblia Sagrada online · Jesus ao Vivo</title>
+<meta name="description" content="Leia a Bíblia Sagrada completa online, em português, grátis. Busca por palavra, versículo do dia, leitura em voz alta e modo noturno.">
+<meta name="theme-color" content="#f5efe3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5efe3; --bg2:#efe6d4; --paper:#fbf8f1; --ink:#2a2420; --ink2:#5d544b; --muted:#8a7f72;
+  --gold:#a8843f; --gold2:#c9a45c; --line:rgba(80,60,30,.14); --shadow:0 1px 2px rgba(60,40,10,.06),0 12px 40px -12px rgba(60,40,10,.22);
+  --sel:rgba(201,164,92,.22); --hl1:rgba(240,200,80,.42); --hl2:rgba(130,190,140,.38); --hl3:rgba(140,170,230,.38); --hl4:rgba(235,150,160,.38);
+  --fs:21px; --lh:1.85; --serif:'Literata',Georgia,'Times New Roman',serif; --display:'Cormorant Garamond',Georgia,serif; --ui:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r:18px;
+}
+html[data-theme="sepia"]{--bg:#ece0c8;--bg2:#e3d4b6;--paper:#f3e9d3;--ink:#3b2f22;--ink2:#64543f;--muted:#8d7a60;--line:rgba(90,60,20,.18)}
+html[data-theme="noite"]{--bg:#0f0e0c;--bg2:#171512;--paper:#151310;--ink:#ece4d6;--ink2:#bcb2a2;--muted:#857b6d;--gold:#d2ae68;--gold2:#e6c88a;--line:rgba(230,200,140,.12);--shadow:0 1px 2px rgba(0,0,0,.4),0 18px 50px -14px rgba(0,0,0,.8);--sel:rgba(210,174,104,.18);--hl1:rgba(210,170,60,.30);--hl2:rgba(90,160,110,.30);--hl3:rgba(100,130,210,.32);--hl4:rgba(210,110,125,.30)}
+html[data-font="sans"]{--serif:var(--ui)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{min-height:100vh;transition:background .4s,color .4s}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* barra superior */
+.top{position:sticky;top:0;z-index:30;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px max(18px,env(safe-area-inset-left)) 12px max(18px,env(safe-area-inset-right))}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.02em;white-space:nowrap}
+.brand svg{width:22px;height:22px;color:var(--gold)}
+.pick{margin-left:auto;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-weight:500;font-size:15px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .2s,border-color .2s;max-width:52vw}
+.pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick:hover{border-color:var(--gold2)}
+.pick svg{width:14px;height:14px;opacity:.6;flex:none}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:background .2s;flex:none}
+.ib:hover{background:var(--sel)}
+.ib svg{width:20px;height:20px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .15s}
+
+/* início */
+main{max-width:1080px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 120px}
+.hero{text-align:center;padding:64px 0 36px}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(46px,9vw,88px);line-height:1;margin:14px 0 14px;letter-spacing:-.01em}
+.hero p{color:var(--ink2);font-size:17px;margin:0 auto;max-width:520px;line-height:1.6}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:26px auto 0}
+.orn i{display:block;width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
+.orn i:last-child{transform:scaleX(-1)}
+.cards{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin:10px 0 52px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden;text-align:left}
+.card .lbl{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.vdd{font-family:var(--serif);font-size:clamp(19px,2.3vw,23px);line-height:1.6;margin:14px 0 16px;font-style:italic}
+.vdd::before{content:"“";font-family:var(--display);font-size:90px;line-height:0;color:var(--gold2);opacity:.35;position:absolute;left:16px;top:70px}
+.ref{font-family:var(--display);font-size:19px;font-weight:600;color:var(--ink2)}
+.card.go{cursor:pointer;transition:transform .25s,box-shadow .25s}
+.card.go:hover{transform:translateY(-2px)}
+.card .big{font-family:var(--display);font-size:34px;font-weight:600;margin:10px 0 4px}
+.card .sub{color:var(--muted);font-size:14.5px}
+.arrow{position:absolute;right:24px;bottom:22px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--sel);color:var(--gold)}
+.tabs{display:flex;justify-content:center;gap:6px;margin:0 auto 30px;background:var(--bg2);padding:5px;border-radius:999px;width:max-content}
+.tabs button{padding:9px 22px;border-radius:999px;font-weight:500;font-size:14.5px;color:var(--ink2);transition:all .25s}
+.tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.grp{margin:0 0 34px}
+.grp h3{font-family:var(--display);font-weight:600;font-size:22px;margin:0 0 14px;color:var(--ink2);display:flex;align-items:center;gap:14px}
+.grp h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.bk{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;transition:transform .2s,border-color .2s,box-shadow .2s}
+.bk:hover{transform:translateY(-2px);border-color:var(--gold2);box-shadow:var(--shadow)}
+.bk b{display:block;font-family:var(--display);font-size:20px;font-weight:600;line-height:1.15}
+.bk small{color:var(--muted);font-size:12.5px}
+
+/* leitura */
+.reader{max-width:720px;margin:0 auto;padding-top:56px}
+.chead{text-align:center;margin-bottom:38px}
+.chead .bn{font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.chead h2{font-family:var(--display);font-size:clamp(56px,11vw,104px);font-weight:600;line-height:1;margin:8px 0 0;color:var(--ink)}
+.chead .tools{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:13.5px;font-weight:500;color:var(--ink2);transition:border-color .2s}
+.pill:hover{border-color:var(--gold2)}
+.pill svg{width:15px;height:15px}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.text{font-family:var(--serif);font-size:var(--fs);line-height:var(--lh);color:var(--ink);hyphens:auto;-webkit-hyphens:auto}
+.text p{margin:0}
+.v{border-radius:6px;transition:background .25s;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 1px}
+.v sup{font-family:var(--ui);font-size:.5em;font-weight:600;color:var(--gold);margin:0 .28em 0 .1em;vertical-align:.62em;letter-spacing:.02em;user-select:none}
+html[data-nums="off"] .v sup{display:none}
+.v.h1{background:var(--hl1)}.v.h2{background:var(--hl2)}.v.h3{background:var(--hl3)}.v.h4{background:var(--hl4)}
+.v.sel{background:var(--sel);text-decoration:underline dotted var(--gold);text-underline-offset:6px}
+.v.flash{animation:flash 2.4s ease}
+@keyframes flash{0%,40%{background:var(--hl1)}100%{background:transparent}}
+.v.reading{background:var(--sel)}
+.dc{font-family:var(--display);float:left;font-size:4.2em;line-height:.8;padding:.1em .12em 0 0;color:var(--gold);font-weight:600}
+.drop sup{display:none}
+.cnav{display:flex;justify-content:space-between;gap:14px;margin:64px 0 24px}
+.cnav button{flex:1;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--paper);text-align:left;transition:border-color .2s,transform .2s}
+.cnav button:hover{border-color:var(--gold2);transform:translateY(-1px)}
+.cnav button:last-child{text-align:right}
+.cnav small{display:block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cnav b{font-family:var(--display);font-size:22px;font-weight:600}
+.cnav button[disabled]{visibility:hidden}
+
+/* rodapé */
+.foot{max-width:720px;margin:40px auto 0;padding-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.65;text-align:center}
+.foot a{color:var(--ink2)}
+
+/* painéis */
+.scrim{position:fixed;inset:0;background:rgba(20,15,8,.38);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:50;left:50%;top:50%;width:min(760px,94vw);max-height:86vh;transform:translate(-50%,-46%) scale(.98);opacity:0;pointer-events:none;background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 90px -20px rgba(0,0,0,.45);display:flex;flex-direction:column;transition:all .32s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.sheet.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.sh-h{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.sh-h h4{margin:0;font-family:var(--display);font-size:26px;font-weight:600;flex:1}
+.sh-b{overflow:auto;padding:16px 18px 22px;overscroll-behavior:contain}
+.field{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:0 14px;flex:1}
+.field svg{width:18px;height:18px;opacity:.55;flex:none}
+.field input{flex:1;border:0;background:none;outline:none;font:inherit;font-size:16px;color:var(--ink);padding:13px 0}
+.blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.blist button{padding:11px 12px;border-radius:12px;text-align:left;font-size:15px;font-weight:500;transition:background .15s}
+.blist button:hover,.blist button.cur{background:var(--sel)}
+.blist .t{grid-column:1/-1;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:14px 0 4px;padding:0 12px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.chgrid button{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);font-family:var(--display);font-size:21px;font-weight:600;transition:all .15s}
+.chgrid button:hover{border-color:var(--gold2);background:var(--sel)}
+.chgrid button.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.back{font-size:14px;color:var(--ink2);display:inline-flex;gap:6px;align-items:center;margin-bottom:12px}
+.res{display:block;width:100%;text-align:left;padding:14px 12px;border-radius:12px;border-bottom:1px solid var(--line)}
+.res:hover{background:var(--sel)}
+.res b{font-family:var(--display);font-size:18px;color:var(--gold);font-weight:600}
+.res p{margin:4px 0 0;font-family:var(--serif);font-size:16px;line-height:1.6;color:var(--ink)}
+.res mark{background:var(--hl1);color:inherit;border-radius:3px;padding:0 2px}
+.hint{color:var(--muted);font-size:14px;text-align:center;padding:28px 10px;line-height:1.6}
+.set{display:grid;gap:22px}
+.set label.t{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:90px;padding:12px;border-radius:14px;border:1px solid var(--line);font-weight:500;font-size:14.5px;transition:all .2s}
+.seg button[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:var(--sel)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.preview{font-family:var(--serif);font-size:var(--fs);line-height:var(--lh);padding:14px 16px;border-radius:14px;background:var(--bg)}
+
+/* barra de ação de versículo */
+.act{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:35;background:var(--ink);color:var(--bg);border-radius:22px;padding:8px;display:flex;align-items:center;gap:2px;box-shadow:0 20px 50px -10px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.9,.2,1.1);max-width:94vw}
+.act.on{transform:translate(-50%,0)}
+.act button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 12px;border-radius:14px;font-size:11px;font-weight:500;opacity:.92}
+.act button:hover{background:rgba(255,255,255,.1)}
+html[data-theme="noite"] .act button:hover{background:rgba(0,0,0,.08)}
+.act svg{width:19px;height:19px}
+.dots{display:flex;gap:7px;padding:0 10px;border-right:1px solid rgba(255,255,255,.18);margin-right:4px}
+html[data-theme="noite"] .dots{border-color:rgba(0,0,0,.15)}
+.dots button{width:24px;height:24px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+.dots .c1{background:#f0c850}.dots .c2{background:#82be8c}.dots .c3{background:#8caae6}.dots .c4{background:#eb96a0}
+.dots .c0{background:transparent;position:relative}
+.dots .c0::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:2px;background:currentColor;transform:rotate(-45deg)}
+.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-20px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-size:14px;font-weight:500;z-index:60;opacity:0;pointer-events:none;transition:all .3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.loading{display:grid;place-items:center;padding:120px 0;color:var(--muted)}
+.spin{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fade{animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin:16px auto 0;width:220px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+
+@media (max-width:760px){
+  .cards{grid-template-columns:1fr}
+  .hero{padding:40px 0 24px}
+  .brand .full{display:none}
+  .reader{padding-top:34px}
+  .sheet{left:0;right:0;top:auto;bottom:0;width:100%;max-height:90vh;border-radius:24px 24px 0 0;transform:translateY(100%);border-bottom:0}
+  .sheet.on{transform:translateY(0)}
+  .sheet::before{content:"";display:block;width:42px;height:5px;border-radius:5px;background:var(--line);margin:9px auto 0}
+  .books{grid-template-columns:repeat(2,1fr)}
+  .act button{padding:8px 9px}
+  .act button span{display:none}
+  .cnav b{font-size:19px}
+  :root{--fs:19px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.top,.act,.cnav,.chead .tools{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <button class="brand" id="home" aria-label="Início da Bíblia">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v18M7 8h10"/></svg>
+      <span>Bíblia <span class="full">Sagrada</span></span>
+    </button>
+    <button class="pick" id="pick" aria-label="Escolher livro e capítulo"><span id="pickTxt">Livros</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="ib" id="btnSearch" aria-label="Buscar na Bíblia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="ib" id="btnSet" aria-label="Aparência da leitura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19 9.5 5h1L16 19M6.2 14h7.6"/><path d="M17 19l2.2-6h.6L22 19"/></svg></button>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<main id="app"><div class="loading"><div class="spin"></div></div></main>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="shPick" role="dialog" aria-modal="true" aria-labelledby="shPickT">
+  <div class="sh-h"><h4 id="shPickT">Livros</h4><button class="ib" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div style="padding:12px 18px 0"><label class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bFilter" placeholder="Filtrar livros…" autocomplete="off"></label></div>
+  <div class="sh-b" id="pickBody"></div>
+</section>
+<section class="sheet" id="shSearch" role="dialog" aria-modal="true" aria-label="Buscar">
+  <div class="sh-h"><label class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Palavra ou referência (ex.: João 3:16)" autocomplete="off" enterkeyhint="search"></label><button class="ib" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sh-b" id="sBody"><div class="hint">Digite uma palavra, como <i>amor</i> ou <i>paz</i>, ou uma referência, como <i>Salmos 23</i> ou <i>Jo 3:16</i>.</div></div>
+</section>
+<section class="sheet" id="shSet" role="dialog" aria-modal="true" aria-labelledby="shSetT">
+  <div class="sh-h"><h4 id="shSetT">Aparência</h4><button class="ib" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sh-b set">
+    <div><label class="t">Tema</label><div class="seg" data-k="theme"><button data-v="claro"><span class="sw" style="background:#f5efe3"></span>Claro</button><button data-v="sepia"><span class="sw" style="background:#e3d4b6"></span>Sépia</button><button data-v="noite"><span class="sw" style="background:#151310"></span>Noite</button></div></div>
+    <div><label class="t">Letra</label><div class="seg" data-k="font"><button data-v="serif" style="font-family:'Literata',serif">Clássica</button><button data-v="sans">Moderna</button></div></div>
+    <div><label class="t" for="fs">Tamanho do texto</label><input type="range" id="fs" min="15" max="30" step="1"></div>
+    <div><label class="t" for="lh">Espaço entre linhas</label><input type="range" id="lh" min="1.4" max="2.3" step="0.05"></div>
+    <div><label class="t">Números dos versículos</label><div class="seg" data-k="nums"><button data-v="on">Mostrar</button><button data-v="off">Ocultar</button></div></div>
+    <div class="preview">No princípio era a Palavra, e a Palavra estava com Deus.</div>
+  </div>
+</section>
+
+<div class="act" id="act" role="toolbar" aria-label="Ações do versículo">
+  <div class="dots"><button class="c1" data-h="1" aria-label="Destacar em amarelo"></button><button class="c2" data-h="2" aria-label="Destacar em verde"></button><button class="c3" data-h="3" aria-label="Destacar em azul"></button><button class="c4" data-h="4" aria-label="Destacar em rosa"></button><button class="c0" data-h="0" aria-label="Remover destaque"></button></div>
+  <button id="aCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button>
+  <button id="aShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Compartilhar</span></button>
+  <button id="aClose" aria-label="Limpar seleção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Fechar</span></button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var DATA = "data/";
+var SITE = location.origin + location.pathname;
+var $ = function(s,r){return (r||document).querySelector(s)};
+var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var app = $("#app"), root = document.documentElement;
+var BOOKS = [], BY = {}, cache = {}, state = {b:null,c:1}, sel = [];
+var store = {
+  get:function(k,d){try{var v=localStorage.getItem("jav-biblia:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem("jav-biblia:"+k,JSON.stringify(v))}catch(e){}}
+};
+var prefs = Object.assign({theme:"claro",font:"serif",fs:null,lh:1.85,nums:"on"}, store.get("prefs",{}));
+var marks = store.get("marks",{});
+
+var VDD = ["jo/3/16","sl/23/1","mt/11/28","fp/4/13","is/41/10","rm/8/28","pv/3/5","jr/29/11","js/1/9","sl/46/1","mt/6/34","jo/14/27","2co/5/17","sl/119/105","1co/13/4","mt/5/9","jo/8/12","rm/12/2","gl/5/22","ef/2/8","hb/11/1","1pe/5/7","sl/27/1","is/40/31","lm/3/22","mt/22/37","jo/15/13","rm/5/8","1jo/4/19","sl/37/5","pv/18/10","mq/6/8","mt/7/7","lc/6/31","jo/11/25","jo/14/6","sl/91/1","sl/121/1","2tm/1/7","tg/1/5","1ts/5/18","cl/3/23","fp/4/6","sl/34/18","is/26/3","mt/5/14","jo/13/34","rm/15/13","hb/13/5","sl/139/14","ec/3/1","mt/19/26","jo/10/10","1jo/1/9","ap/21/4","sl/30/5","is/43/2","dt/31/6","nm/6/24","sl/55/22"];
+
+function applyPrefs(){
+  root.setAttribute("data-theme",prefs.theme); root.setAttribute("data-font",prefs.font); root.setAttribute("data-nums",prefs.nums);
+  if(prefs.fs) root.style.setProperty("--fs",prefs.fs+"px"); else root.style.removeProperty("--fs");
+  root.style.setProperty("--lh",prefs.lh);
+  var m=$('meta[name="theme-color"]'); if(m) m.content = getComputedStyle(root).getPropertyValue("--bg").trim()||"#f5efe3";
+  $$(".seg").forEach(function(g){var k=g.getAttribute("data-k");$$("button",g).forEach(function(b){b.setAttribute("aria-pressed",String(prefs[k]===b.getAttribute("data-v")))})});
+  $("#fs").value = prefs.fs || parseInt(getComputedStyle(root).getPropertyValue("--fs")) || 21;
+  $("#lh").value = prefs.lh;
+}
+function savePrefs(){store.set("prefs",prefs);applyPrefs()}
+
+function norm(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("on")},2000)}
+
+function getJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function loadBook(slug){ if(!cache[slug]) cache[slug]=getJSON(DATA+slug+".json").catch(function(e){delete cache[slug];throw e}); return cache[slug]; }
+
+/* rotas: #/  #/jo/3  #/jo/3/16 */
+function parseHash(){var p=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);return {b:p[0]&&BY[p[0]]?p[0]:null,c:+p[1]||1,v:+p[2]||0}}
+function go(b,c,v){var h="#/"+(b?b+"/"+c+(v?"/"+v:""):"");if(location.hash===h)route();else location.hash=h}
+window.addEventListener("hashchange",route);
+
+function route(){
+  closeAll(); clearSel(); stopSpeak();
+  var r=parseHash();
+  if(!r.b){renderHome();return}
+  var bk=BY[r.b]; r.c=Math.min(Math.max(1,r.c),bk.v.length);
+  renderChapter(bk,r.c,r.v);
+}
+
+/* ---------- início ---------- */
+function renderHome(){
+  state.b=null; $("#pickTxt").textContent="Livros"; document.title="Bíblia Sagrada online · Jesus ao Vivo";
+  var day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+  var vref=VDD[day%VDD.length].split("/");
+  var last=store.get("last",null);
+  var cont = last&&BY[last.b] ? '<div class="card go" id="cont" tabindex="0" role="link"><div class="lbl">Continue a leitura</div><div class="big">'+esc(BY[last.b].name)+' '+last.c+'</div><div class="sub">Volte de onde parou</div><div class="arrow">→</div></div>'
+    : '<div class="card go" id="cont" tabindex="0" role="link"><div class="lbl">Comece por aqui</div><div class="big">Evangelho de João</div><div class="sub">A vida e as palavras de Jesus</div><div class="arrow">→</div></div>';
+  var tab=store.get("tab","AT");
+  app.innerHTML='<div class="fade"><section class="hero"><div class="eyebrow">Palavra de Deus</div><h1>Bíblia Sagrada</h1><p>Os 66 livros completos, em português. Leia, busque, destaque e compartilhe.</p><div class="orn"><i></i>✦<i></i></div></section>'+
+    '<div class="cards"><div class="card go" id="vdd" tabindex="0" role="link"><div class="lbl">Versículo do dia</div><div class="vdd" id="vddT">&nbsp;</div><div class="ref" id="vddR"></div></div>'+cont+'</div>'+
+    '<div class="tabs" role="tablist"><button role="tab" data-t="AT" aria-selected="'+(tab==="AT")+'">Antigo Testamento</button><button role="tab" data-t="NT" aria-selected="'+(tab==="NT")+'">Novo Testamento</button></div><div id="bgrid"></div>'+footer()+'</div>';
+  drawGrid(tab);
+  $$(".tabs button").forEach(function(b){b.onclick=function(){store.set("tab",b.dataset.t);$$(".tabs button").forEach(function(x){x.setAttribute("aria-selected",String(x===b))});drawGrid(b.dataset.t)}});
+  var bk=BY[vref[0]];
+  loadBook(vref[0]).then(function(d){$("#vddT").textContent=d[+vref[1]-1][+vref[2]-1];$("#vddR").textContent=bk.name+" "+vref[1]+":"+vref[2]}).catch(function(){});
+  var gv=function(){go(vref[0],+vref[1],+vref[2])}; $("#vdd").onclick=gv; $("#vdd").onkeydown=function(e){if(e.key==="Enter")gv()};
+  var gc=function(){last&&BY[last.b]?go(last.b,last.c):go("jo",1)}; $("#cont").onclick=gc; $("#cont").onkeydown=function(e){if(e.key==="Enter")gc()};
+  setProg(0); window.scrollTo(0,0);
+}
+function drawGrid(t){
+  var html="",g=null;
+  BOOKS.filter(function(b){return b.t===t}).forEach(function(b){
+    if(b.g!==g){if(g)html+="</div></div>";g=b.g;html+='<div class="grp"><h3>'+g+'</h3><div class="books">'}
+    html+='<button class="bk" data-b="'+b.slug+'"><b>'+esc(b.name)+'</b><small>'+b.v.length+(b.v.length>1?" capítulos":" capítulo")+'</small></button>';
+  });
+  $("#bgrid").innerHTML=html+"</div></div>";
+  $$("#bgrid .bk").forEach(function(x){x.onclick=function(){openPick(x.dataset.b)}});
+}
+function footer(){
+  return '<footer class="foot">Texto bíblico: <b>Bíblia Livre (BLIVRE)</b>, Copyright © Diego Santos, Mario Sérgio e Marco Teles, fevereiro de 2018. '+
+  'Licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener">Creative Commons Atribuição-CompartilhaIgual 4.0</a> (o eBible.org distribui sob esta licença; os autores indicam CC BY 3.0 Brasil). '+
+  'Fonte: <a href="https://ebible.org/find/details.php?id=porbr2018" target="_blank" rel="noopener">eBible.org</a>. O texto não foi alterado; apenas a formatação (espaços e numeração) foi ajustada para leitura na tela. Os autores da tradução não endossam este site.</footer>';
+}
+
+/* ---------- capítulo ---------- */
+function renderChapter(bk,c,v){
+  state.b=bk.slug; state.c=c;
+  $("#pickTxt").textContent=bk.name+" "+c;
+  document.title=bk.name+" "+c+" · Bíblia Sagrada · Jesus ao Vivo";
+  app.innerHTML='<div class="loading"><div class="spin"></div></div>';
+  loadBook(bk.slug).then(function(d){
+    if(state.b!==bk.slug||state.c!==c)return;
+    var vs=d[c-1]||[], m=marks[bk.slug+"/"+c]||{};
+    var body=vs.map(function(t,i){ if(!t) return ""; var n=i+1; return '<span class="v'+(m[n]?" h"+m[n]:"")+(n===1?" drop":"")+'" data-v="'+n+'"><sup>'+n+'</sup>'+(n===1?'<span class="dc" aria-hidden="true">'+esc(t.charAt(0))+'</span><span class="sr">'+esc(t.charAt(0))+'</span>'+esc(t.slice(1)):esc(t))+'</span> '}).join("");
+    var idx=BOOKS.indexOf(bk), prev=c>1?[bk,c-1]:(idx>0?[BOOKS[idx-1],BOOKS[idx-1].v.length]:null), next=c<bk.v.length?[bk,c+1]:(idx<65?[BOOKS[idx+1],1]:null);
+    app.innerHTML='<article class="reader fade"><header class="chead"><div class="bn">'+esc(bk.name)+'</div><h2>'+c+'</h2><div class="tools">'+
+      '<button class="pill" id="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Ouvir</span></button>'+
+      '<button class="pill" id="chs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span>Capítulos</span></button></div></header>'+
+      '<div class="text"><p>'+body+'</p></div>'+
+      '<nav class="cnav"><button id="prev" '+(prev?"":"disabled")+'><small>Anterior</small><b>'+(prev?esc(prev[0].name)+" "+prev[1]:"")+'</b></button><button id="next" '+(next?"":"disabled")+'><small>Próximo</small><b>'+(next?esc(next[0].name)+" "+next[1]:"")+'</b></button></nav>'+footer()+'</article>';
+    if(prev)$("#prev").onclick=function(){go(prev[0].slug,prev[1])};
+    if(next)$("#next").onclick=function(){go(next[0].slug,next[1])};
+    state.prev=prev; state.next=next;
+    $("#chs").onclick=function(){openPick(bk.slug)};
+    $("#listen").onclick=toggleSpeak;
+    $$(".v",app).forEach(function(el){el.onclick=function(){toggleSel(+el.dataset.v)}});
+    store.set("last",{b:bk.slug,c:c});
+    if(v){var el=$('.v[data-v="'+v+'"]',app); if(el){setTimeout(function(){el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("flash")},60)}} else window.scrollTo(0,0);
+    onScroll();
+  }).catch(function(){app.innerHTML='<div class="hint">Não foi possível carregar o texto. Verifique sua conexão e tente de novo.<br><br><button class="pill" onclick="location.reload()">Tentar de novo</button></div>'});
+}
+
+/* ---------- seleção de versículos ---------- */
+function toggleSel(n){var i=sel.indexOf(n);if(i>=0)sel.splice(i,1);else sel.push(n);sel.sort(function(a,b){return a-b});
+  $$(".v",app).forEach(function(el){el.classList.toggle("sel",sel.indexOf(+el.dataset.v)>=0)});
+  $("#act").classList.toggle("on",sel.length>0)}
+function clearSel(){sel=[];$$(".v.sel").forEach(function(el){el.classList.remove("sel")});$("#act").classList.remove("on")}
+function refLabel(){var bk=BY[state.b],r=[],s=null,p=null;sel.forEach(function(n){if(s===null){s=p=n}else if(n===p+1){p=n}else{r.push(s===p?s:s+"-"+p);s=p=n}});if(s!==null)r.push(s===p?s:s+"-"+p);return bk.name+" "+state.c+":"+r.join(",")}
+function selText(){return sel.map(function(n){var el=$('.v[data-v="'+n+'"]',app);return el?el.textContent.replace(/^\d+/,"").trim():""}).join(" ")}
+function shareText(){return "“"+selText()+"” ("+refLabel()+", BLIVRE)"}
+$$(".dots button").forEach(function(b){b.onclick=function(){var k=state.b+"/"+state.c,h=+b.dataset.h;marks[k]=marks[k]||{};
+  sel.forEach(function(n){if(h)marks[k][n]=h;else delete marks[k][n];var el=$('.v[data-v="'+n+'"]',app);el.className=el.className.replace(/\bh\d\b/g,"").trim();if(h)el.classList.add("h"+h)});
+  store.set("marks",marks);clearSel();toast(h?"Destaque salvo neste aparelho":"Destaque removido")}});
+$("#aCopy").onclick=function(){var t=shareText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("Versículo copiado")},function(){prompt("Copie o texto:",t)});clearSel()};
+$("#aShare").onclick=function(){var t=shareText(),u=SITE+"#/"+state.b+"/"+state.c+"/"+sel[0];
+  if(navigator.share){navigator.share({text:t,url:u}).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(t+"\n"+u),"_blank","noopener")}clearSel()};
+$("#aClose").onclick=clearSel;
+
+/* ---------- ouvir (voz do navegador) ---------- */
+var speaking=false;
+function stopSpeak(){if(window.speechSynthesis)speechSynthesis.cancel();speaking=false;$$(".v.reading").forEach(function(e){e.classList.remove("reading")});var l=$("#listen");if(l){l.classList.remove("on");$("span",l).textContent="Ouvir"}}
+function toggleSpeak(){
+  if(!("speechSynthesis" in window)){toast("Seu navegador não tem leitura em voz alta");return}
+  if(speaking){stopSpeak();return}
+  var els=$$(".v",app),i=sel.length?Math.max(0,els.findIndex(function(e){return +e.dataset.v===sel[0]})):0;clearSel();
+  var voices=speechSynthesis.getVoices().filter(function(v){return /^pt(-|_)?BR/i.test(v.lang)}); if(!voices.length)voices=speechSynthesis.getVoices().filter(function(v){return /^pt/i.test(v.lang)});
+  speaking=true;var l=$("#listen");l.classList.add("on");$("span",l).textContent="Parar";
+  (function next(){ if(!speaking)return; if(i>=els.length){stopSpeak();return}
+    var el=els[i++];$$(".v.reading").forEach(function(e){e.classList.remove("reading")});el.classList.add("reading");el.scrollIntoView({block:"center",behavior:"smooth"});
+    var u=new SpeechSynthesisUtterance(el.textContent.replace(/^\d+/,""));u.lang="pt-BR";if(voices[0])u.voice=voices[0];u.rate=.95;u.onend=next;u.onerror=function(){stopSpeak()};speechSynthesis.speak(u)})();
+}
+
+/* ---------- painéis ---------- */
+var openSheet=null;
+function open(id){closeAll(true);openSheet=$(id);openSheet.classList.add("on");$("#scrim").classList.add("on");document.body.style.overflow="hidden"}
+function closeAll(keep){if(openSheet)openSheet.classList.remove("on");openSheet=null;if(!keep){$("#scrim").classList.remove("on");document.body.style.overflow=""}}
+$("#scrim").onclick=function(){closeAll()};
+$$("[data-close]").forEach(function(b){b.onclick=function(){closeAll()}});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){closeAll();clearSel();return}
+  if(openSheet||/input|textarea/i.test(e.target.tagName))return;
+  if(e.key==="/"){e.preventDefault();openSearch()}
+  if(state.b&&e.key==="ArrowRight"&&state.next)go(state.next[0].slug,state.next[1]);
+  if(state.b&&e.key==="ArrowLeft"&&state.prev)go(state.prev[0].slug,state.prev[1]);
+});
+
+function openPick(slug){
+  open("#shPick"); $("#bFilter").value="";
+  if(slug)showChapters(BY[slug]); else showBooks("");
+}
+function showBooks(f){
+  $("#shPickT").textContent="Livros"; $("#bFilter").parentNode.style.display="";
+  var html="",t=null,nf=norm(f);
+  BOOKS.forEach(function(b){ if(nf&&norm(b.name).indexOf(nf)<0&&norm(b.abbrev)!==nf)return;
+    if(b.t!==t){t=b.t;html+='<div class="t">'+(t==="AT"?"Antigo Testamento":"Novo Testamento")+'</div>'}
+    html+='<button data-b="'+b.slug+'" class="'+(b.slug===state.b?"cur":"")+'">'+esc(b.name)+'</button>'});
+  $("#pickBody").innerHTML='<div class="blist">'+(html||'<div class="hint" style="grid-column:1/-1">Nenhum livro encontrado.</div>')+'</div>';
+  $$("#pickBody .blist button").forEach(function(x){x.onclick=function(){var b=BY[x.dataset.b];if(b.v.length===1)go(b.slug,1);else showChapters(b)}});
+}
+function showChapters(b){
+  $("#shPickT").textContent=b.name; $("#bFilter").parentNode.style.display="none";
+  var html='<button class="back" id="bk">← Todos os livros</button><div class="chgrid">';
+  for(var i=1;i<=b.v.length;i++)html+='<button data-c="'+i+'" class="'+(b.slug===state.b&&i===state.c?"cur":"")+'">'+i+'</button>';
+  $("#pickBody").innerHTML=html+"</div>";
+  $("#bk").onclick=function(){$("#bFilter").parentNode.style.display="";showBooks("")};
+  $$("#pickBody .chgrid button").forEach(function(x){x.onclick=function(){go(b.slug,+x.dataset.c)}});
+}
+$("#pick").onclick=function(){openPick(state.b)};
+$("#home").onclick=function(){go(null)};
+$("#bFilter").oninput=function(e){showBooks(e.target.value)};
+
+/* ---------- busca ---------- */
+var allLoaded=null;
+var STOP=["a","o","as","os","ao","aos","e","de","do","da","dos","das","em","no","na","nos","nas","um","uma","que","se","por","para","com","meu","minha","teu","tua","seu","sua"];
+function loadAll(onp){ if(allLoaded)return allLoaded; var done=0;
+  allLoaded=Promise.all(BOOKS.map(function(b){return loadBook(b.slug).then(function(d){done++;onp&&onp(done/BOOKS.length);return d})})).catch(function(e){allLoaded=null;throw e}); return allLoaded}
+function findRef(q){
+  var m=norm(q).trim().match(/^([1-3]?\s*[a-z]+(?:\s+(?:dos|de)\s+[a-z]+)?)\.?\s*(\d+)?(?:\s*[:.,]\s*(\d+))?$/); if(!m)return null;
+  var k=m[1].replace(/\s+/g,""), hit=null;
+  BOOKS.forEach(function(b){var n=norm(b.name).replace(/\s+/g,""),a=norm(b.abbrev).replace(/\s+/g,"");
+    if(!hit&&(k===n||k===a||k===b.slug))hit=b});
+  if(!hit&&k.length>=3)BOOKS.forEach(function(b){if(!hit&&norm(b.name).replace(/\s+/g,"").indexOf(k)===0)hit=b});
+  if(!hit)return null; var c=+m[2]||1; if(c>hit.v.length)return null; return {b:hit,c:c,v:+m[3]||0};
+}
+var sTimer;
+function openSearch(){open("#shSearch");setTimeout(function(){$("#q").focus()},80)}
+$("#btnSearch").onclick=openSearch;
+$("#q").oninput=function(){clearTimeout(sTimer);sTimer=setTimeout(doSearch,260)};
+$("#q").onkeydown=function(e){if(e.key==="Enter"){var r=findRef(this.value);if(r)go(r.b.slug,r.c,r.v)}};
+function doSearch(){
+  var q=$("#q").value.trim(), body=$("#sBody");
+  if(q.length<2){body.innerHTML='<div class="hint">Digite uma palavra, como <i>amor</i> ou <i>paz</i>, ou uma referência, como <i>Salmos 23</i> ou <i>Jo 3:16</i>.</div>';return}
+  var ref=findRef(q), refHtml=ref?'<button class="res" id="refHit"><b>Ir para '+esc(ref.b.name)+' '+ref.c+(ref.v?":"+ref.v:"")+'</b><p>Abrir a passagem</p></button>':"";
+  body.innerHTML=refHtml+'<div class="hint">Buscando em toda a Bíblia…<div class="bar"><i id="sbar"></i></div></div>';
+  if(ref)$("#refHit").onclick=function(){go(ref.b.slug,ref.c,ref.v)};
+  loadAll(function(p){var b=$("#sbar");if(b)b.style.width=Math.round(p*100)+"%"}).then(function(all){
+    if($("#q").value.trim()!==q)return;
+    var nq=norm(q).replace(/[^a-z0-9\s-]/g," "), all_w=nq.split(/\s+/).filter(Boolean);
+    var words=all_w.filter(function(w){return STOP.indexOf(w)<0}); if(!words.length)words=all_w;
+    var phrase=all_w.join(" "), out=[], top=[], total=0;
+    var wrx=words.map(function(w){return new RegExp("(^|[^a-z0-9])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(s|es)?(?![a-z0-9])")});
+    all.forEach(function(d,bi){d.forEach(function(ch,ci){ch.forEach(function(t,vi){ if(!t)return; var nt=norm(t);
+      if(wrx.every(function(r){return r.test(nt)})){total++; var row=[bi,ci,vi,t]; if(all_w.length>1&&nt.indexOf(phrase)>=0){if(top.length<150)top.push(row)}else if(out.length<150)out.push(row)}})})});
+    out=top.concat(out).slice(0,150);
+    var rx=new RegExp("(^|[^a-z0-9])("+words.map(function(w){return w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|")+")(s|es)?(?![a-z0-9])","g");
+    var html=refHtml+(total?'<div class="hint" style="padding:10px 0 6px;text-align:left">'+total.toLocaleString("pt-BR")+' versículo'+(total>1?"s":"")+(total>150?" · mostrando os 150 primeiros":"")+'</div>':'<div class="hint">Nenhum versículo encontrado para “'+esc(q)+'”.</div>');
+    out.forEach(function(r){var b=BOOKS[r[0]];
+      var src=esc(r[3]), nsrc=norm(src), marked="", last=0, m; rx.lastIndex=0;
+      while((m=rx.exec(nsrc))){var st=m.index+m[1].length,en=m.index+m[0].length;marked+=src.slice(last,st)+"<mark>"+src.slice(st,en)+"</mark>";last=en}
+      marked+=src.slice(last);
+      html+='<button class="res" data-r="'+b.slug+'/'+(r[1]+1)+'/'+(r[2]+1)+'"><b>'+esc(b.name)+' '+(r[1]+1)+':'+(r[2]+1)+'</b><p>'+marked+'</p></button>'});
+    body.innerHTML=html;
+    if(ref)$("#refHit").onclick=function(){go(ref.b.slug,ref.c,ref.v)};
+    $$(".res[data-r]",body).forEach(function(x){x.onclick=function(){var p=x.dataset.r.split("/");go(p[0],+p[1],+p[2])}});
+  }).catch(function(){body.innerHTML='<div class="hint">Não foi possível buscar agora. Verifique sua conexão.</div>'});
+}
+
+/* ---------- aparência ---------- */
+$("#btnSet").onclick=function(){open("#shSet")};
+$$(".seg button").forEach(function(b){b.onclick=function(){prefs[b.parentNode.dataset.k]=b.dataset.v;savePrefs()}});
+$("#fs").oninput=function(e){prefs.fs=+e.target.value;savePrefs()};
+$("#lh").oninput=function(e){prefs.lh=+e.target.value;savePrefs()};
+
+/* ---------- progresso e gestos ---------- */
+function setProg(p){$("#prog").style.width=(p*100)+"%"}
+function onScroll(){if(!state.b){setProg(0);return}var h=document.documentElement.scrollHeight-innerHeight;setProg(h>0?Math.min(1,scrollY/h):1)}
+window.addEventListener("scroll",onScroll,{passive:true});
+var tx=null,ty=0;
+document.addEventListener("touchstart",function(e){if(openSheet||!state.b){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
+  if(Math.abs(dx)>90&&Math.abs(dy)<50&&!window.getSelection().toString()){if(dx<0&&state.next)go(state.next[0].slug,state.next[1]);if(dx>0&&state.prev)go(state.prev[0].slug,state.prev[1])}},{passive:true});
+
+/* ---------- início ---------- */
+applyPrefs();
+getJSON(DATA+"livros.json").then(function(L){BOOKS=L;L.forEach(function(b){BY[b.slug]=b});route()})
+  .catch(function(){app.innerHTML='<div class="hint">Não foi possível carregar a Bíblia. Verifique sua conexão e recarregue a página.</div>'});
+})();
+</script>
+</body>
+</html>
